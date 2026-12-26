@@ -1,0 +1,25 @@
+# Compiled artifacts
+*.class
+build/
+out/
+bin/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local raw archive & draft exports (not tracked in public repo)
+project_chimera_all_tests_complete.md
+Project_Chimera_Complete_Master_Guide.pdf
+project_chimera_monograph_vol_i_proven_theorems_complete_proofs.md
+project_chimera_monograph_vol_ii_tsp_theorems_barriers_new_math_agenda.md
