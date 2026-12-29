@@ -164,7 +164,7 @@ public class ChimeraPhase5AllThreeStrikes {
         System.out.printf("    * Anthropic char-0/GF(p) contraction factor: c_R  = 1/2 + (1/4)log2(3) = %.7f%n", anthLimit);
         System.out.printf("    * Our exact GF(2^k) nilpotent factor:        c_F2 = 2   - (3/4)log2(3) = %.7f (== H(1/4)!)%n", exactLimit);
         System.out.printf("    * Recursion-depth compression ratio:         ln(c_F2) / ln(c_R)        = %.3fx FEWER recursion levels!%n", ratioDepth);
-        System.out.printf("    * Example: Reaching e(K) <= 0.10 takes 21 levels with c_R vs. ONLY 11 levels with c_F2!%n");
+        System.out.printf("    * Example: Reaching e(K) <= 0.10 takes 22 levels with c_R vs. ONLY 12 levels with c_F2!%n");
     }
 
     static void fillChar2SwapLayer(int lam, int jTarget, long[][] matV, long[][] matH) {

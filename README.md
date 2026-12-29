@@ -18,6 +18,18 @@
 
 ---
 
+## Standalone Papers
+
+Prepared as paired Markdown, arXiv-ready LaTeX, and compiled PDF manuscripts:
+
+| Paper | Target Category | PDF | LaTeX | Markdown |
+| :--- | :--- | :--- | :--- | :--- |
+| **Tightening $d$-Group Odd-Isolation for Directed Hamiltonicity to $O^*(1.86065^n)$ and Its Exact $1.844662^n$ LGV Minimax Floor** | `cs.DS` (cross-list `cs.CC`) | [`directed_hamiltonicity_d_group_odd_isolation.pdf`](papers/directed_hamiltonicity_d_group_odd_isolation.pdf) | [`directed_hamiltonicity_d_group_odd_isolation.tex`](papers/directed_hamiltonicity_d_group_odd_isolation.tex) | [`directed_hamiltonicity_d_group_odd_isolation.md`](papers/directed_hamiltonicity_d_group_odd_isolation.md) |
+| **Characteristic-$2$ Nilpotent Crossing Contraction for Boolean Tensor Networks** | `cs.CC` (cross-list `cs.DS`) | [`char2_nilpotent_crossing_contraction.pdf`](papers/char2_nilpotent_crossing_contraction.pdf) | [`char2_nilpotent_crossing_contraction.tex`](papers/char2_nilpotent_crossing_contraction.tex) | [`char2_nilpotent_crossing_contraction.md`](papers/char2_nilpotent_crossing_contraction.md) |
+| **Exact Determinantal Complexity of the $4$-Vertex Directed Hamiltonian Cycle Polynomial Over $\mathbb{C}$ and $\mathbb{F}_2$** | `cs.CC` (cross-list `math.AG`, `math.CO`) | [`determinantal_complexity_hc4.pdf`](papers/determinantal_complexity_hc4.pdf) | [`determinantal_complexity_hc4.tex`](papers/determinantal_complexity_hc4.tex) | [`determinantal_complexity_hc4.md`](papers/determinantal_complexity_hc4.md) |
+
+---
+
 ## Documentation
 
 - [**Master Guide (Markdown)**](docs/master_guide.md) — Executive summary, symbol glossary, four findings, all 17 complexity walls, and verification ledger.
@@ -33,6 +45,10 @@
 Chimera/
 ├── README.md
 ├── LICENSE
+├── papers/
+│   ├── directed_hamiltonicity_d_group_odd_isolation.{md,tex,pdf}
+│   ├── char2_nilpotent_crossing_contraction.{md,tex,pdf}
+│   └── determinantal_complexity_hc4.{md,tex,pdf}
 ├── docs/
 │   ├── master_guide.md
 │   ├── Project_Chimera_Master_Guide.pdf

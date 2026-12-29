@@ -1,0 +1,343 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\HC}{\operatorname{HC}}
+\newcommand{\dc}{\operatorname{dc}}
+\newcommand{\perm}{\operatorname{perm}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\Rad}{\operatorname{Rad}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{Exact Determinantal Complexity of the $4$-Vertex Directed Hamiltonian Cycle Polynomial Over $\C$ and $\F_2$}
+\author{Abhinav Ch\\Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\HC_4(X) \in \Z[x_{ij} : 0 \le i \neq j \le 3]$ be the $4$-vertex directed Hamiltonian cycle polynomial in $N = 12$ commuting variables. Previously, the canonical Held--Karp algebraic branching program yielded $\dc_{\Z}(\HC_4) \le 13$, while the Mignon--Ressayre Hessian rank bound gave $\dc_{\F}(\HC_4) \ge 6$ over every field $\F$. We determine the exact determinantal complexity of $\HC_4$ over both $\C$ and $\F_2$:
+\[
+\dc_{\F}(\HC_4) = 10
+\]
+for every field $\F$ with $\operatorname{char}(\F) \neq 2$ and $\sqrt{-1} \in \F$ (including $\C$ and $\F_p$ for $p \equiv 1 \pmod{4}$), as well as over $\F_2$ and $\overline{\F}_2$. Over $\Z$, $\Q$, $\R$, and every field of characteristic $0$, we prove $10 \le \dc_{\R}(\HC_4) \le \dc_{\Z}(\HC_4) \le 11$ (with $\dc_R(\HC_4) \le 11$ over every commutative ring $R$ with $1$), and we rule out all $6$-dimensional real endpoint kernels for any $10 \times 10$ corank-$1$ normal-form lift over $\R$. This contrasts directly with $\perm_4$, for which Sheshadri (\texttt{arXiv:2611.06658}) proved $\dc_{\C}(\perm_4) = 15$ (ABP optimality) while $\dc_{\F_2}(\perm_4) = 4$. Our lower bound combines a torus-strata dimension analysis of $\Sing_{\K}(\HC_4)$, a field-universal quadratic-form descent lemma, torus degeneration to $772$ coordinate kernels certified deterministically with zero randomness, and a real spinor-factorization obstruction.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\HC_4(X) \in \Z[x_{ij} : 0 \le i \neq j \le 3]$ be the $4$-vertex directed Hamiltonian cycle polynomial in $N = 12$ commuting variables:
+\[\HC_4(X) \;=\; x_{01}(x_{12}x_{23}x_{30} + x_{13}x_{32}x_{20}) + x_{02}(x_{21}x_{13}x_{30} + x_{23}x_{31}x_{10}) + x_{03}(x_{31}x_{12}x_{20} + x_{32}x_{21}x_{10}).\]
+
+For a commutative ring $R$ with $1$, the \textbf{determinantal complexity} $\dc_R(f)$ is the smallest integer $m \ge 1$ such that $f(X) = \det\!\left(M_0 + \sum_{e=1}^{N} x_e M_e\right)$ identically in $R[X]$ for constant matrices $M_0, \dots, M_N \in R^{m \times m}$.
+
+Previously, the canonical Held--Karp algebraic branching program (ABP) gave $\dc_{\Z}(\HC_4) \le 13$, while the Mignon--Ressayre Hessian rank bound gave $\dc_{\F}(\HC_4) \ge 6$ over every field $\F$.
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+\begin{enumerate}
+  \item \textbf{Over $\C$ and every field $\F$ with $\operatorname{char}(\F) \neq 2$ and $\sqrt{-1} \in \F$} (including $\F_p$ for all primes $p \equiv 1 \pmod 4$):
+  \[\dc_{\F}(\HC_4) \;=\; 10.\]
+  \item \textbf{Over characteristic $2$ ($\F_2$ and $\overline{\F}_2$):}
+  \[\dc_{\F_2}(\HC_4) \;=\; \dc_{\overline{\F}_2}(\HC_4) \;=\; 10.\]
+  \item \textbf{Over $\Z$, $\Q$, $\R$, and every field of characteristic $0$:}
+  \[10 \;\le\; \dc_{\R}(\HC_4) \;\le\; \dc_{\Z}(\HC_4) \;\le\; 11,\]
+  and over every commutative ring $R$ with $1$, $\dc_R(\HC_4) \le \dc_{\Z}(\HC_4) \le 11$.
+  \item \textbf{Complete Dim-$6$ Real Obstruction:} No $10 \times 10$ affine-linear determinantal representation of $\HC_4$ over $\R$ can have a $6$-dimensional endpoint kernel $K = \ker(b, c)$ in corank-$1$ normal form.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Why This Result Matters (Direct Contrast With $\perm_4$)}
+In November 2026, Karthik Sheshadri (\texttt{arXiv:2611.06658}) proved $\dc_{\C}(\perm_4) = 15$, showing that Grenet's canonical $(2^4 - 1)$ ABP is optimal for $\perm_4$ over $\C$ (while over $\F_2$, $\perm_4 = \det_4$ collapses to $\dc_{\F_2}(\perm_4) = 4$). Theorem~\ref{thm:main} establishes the \textbf{exact opposite behavior} for $\HC_4$, summarized in Table~\ref{tab:contrast}.
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Property & $\perm_4$ (Sheshadri, Nov 2026) & $\HC_4$ (This Work) \\
+\midrule
+Variables $N$ & $16$ & $12$ \\
+Canonical ABP upper bound & $15$ (Grenet) & $13$ (Held--Karp) \\
+Mignon--Ressayre lower bound & $8$ & $6$ \\
+\textbf{Exact $\dc_{\C}(f)$} & \textbf{15} (ABP is optimal) & \textbf{10} (beats Held--Karp ABP by $3$) \\
+\textbf{Exact $\dc_{\F_2}(f)$} & \textbf{4} (collapses to $\det_4$) & \textbf{10} (no characteristic-$2$ collapse) \\
+$\dim_{\C} \Sing(f)$ / $\dim_{\overline{\F}_2} \Sing(f)$ & $8$ / $12$ (Gr\"obner basis) & $6$ / $7$ (elementary binomial strata) \\
+\bottomrule
+\end{tabular}
+\caption{Comparison between the $4 \times 4$ permanent and the $4$-vertex directed Hamiltonian cycle polynomial.}\label{tab:contrast}
+\end{table}
+
+\noindent\emph{(Scope Note: Theorem~\ref{thm:main} is an exact small-$n$ algebraic complexity theorem for $n = 4$; it does not imply sub-$2^n$ algorithms for general $n$-city TSP or settle $\mathrm{VP}$ vs.\ $\mathrm{VNP}$.)}
+
+\section{Explicit Upper Bounds: $M_{10}(X)$ and $M_{11}(X)$}
+
+Factor out the $3$ outgoing arcs and $3$ incoming arcs of vertex $0$ to write $\HC_4(X) = u(X)^T Q_3(X) v(X)$, where $u(X)^T = (x_{01}, x_{02}, x_{03})$, $v(X) = (x_{10}, x_{20}, x_{30})^T$, and:
+\[Q_3(X) \;=\; \begin{pmatrix} 0 & x_{13} x_{32} & x_{12} x_{23} \\ x_{23} x_{31} & 0 & x_{21} x_{13} \\ x_{32} x_{21} & x_{31} x_{12} & 0 \end{pmatrix}.\]
+
+\begin{lemma}[Grenet Block Determinant Identity]\label{lem:grenet}
+Let $R$ be any commutative ring with $1$, and let $u^T \in R[X]^{1 \times w_1}$, $A \in R[X]^{w_1 \times w_2}$, $B \in R[X]^{w_2 \times w_3}$, $v \in R[X]^{w_3 \times 1}$ have entries of degree $\le 1$. Set $K := w_1 + w_2 + w_3$ and define the $(K + 1) \times (K + 1)$ matrix:
+\[M(X) \;=\; \begin{pmatrix} u^T & 0 & 0 & 0 \\ -I_{w_1} & A & 0 & 0 \\ 0 & -I_{w_2} & B & 0 \\ 0 & 0 & -I_{w_3} & v \end{pmatrix}.\]
+Then $\det(M(X)) = u(X)^T A(X) B(X) v(X)$ identically in $R[X]$.
+\end{lemma}
+
+\begin{proof}
+Apply unit-determinant block row operations from bottom to top: add $B$ times Block Row $3$ to Block Row $2$, then $A$ times the new Block Row $2$ to Block Row $1$, then $u^T$ times the new Block Row $1$ to Row $0$. Row $0$ becomes $(0, 0, 0, u^T A B v)$, while the submatrix deleting Row $0$ and Column $K$ is block lower-triangular with $-I_{w_1}, -I_{w_2}, -I_{w_3}$ on the diagonal (hence determinant $(-1)^K$). Expanding along Row $0$ yields $(-1)^{0 + K} (u^T A B v) \det(-I_K) = (-1)^{2K} u^T A B v = u^T A B v$.
+\end{proof}
+
+\begin{proposition}[Explicit $10 \times 10$ and $11 \times 11$ Lifts]\label{prop:lifts}
+\begin{enumerate}
+  \item \textbf{Over any commutative ring $R$ containing $i$ with $i^2 = -1$} (including $\C$, $\F_p$ for $p \equiv 1 \pmod 4$, and $\F_2$ with $i = 1$), $\dc_R(\HC_4) \le 10$.
+  \item \textbf{Over $\Z$} (and hence over every commutative ring $R$ with $1$), $\dc_R(\HC_4) \le 11$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\begin{enumerate}
+  \item Define the $3 \times 3$ degree-$1$ matrices over $R[X]$:
+  \[A_3(X) \;=\; \begin{pmatrix} x_{32} & 0 & -i x_{23} \\ -i x_{31} & x_{13} & 0 \\ 0 & -i x_{12} & x_{21} \end{pmatrix}, \qquad B_3(X) \;=\; \begin{pmatrix} i x_{23} & x_{13} & 0 \\ 0 & i x_{31} & x_{21} \\ x_{32} & 0 & i x_{12} \end{pmatrix}.\]
+  By commutativity of $x_{uv}$ and $(-i)(i) = -i^2 = 1$, direct multiplication gives $(A_3 B_3)_{11} = i x_{32}x_{23} - i x_{23}x_{32} = 0$, $(A_3 B_3)_{22} = -i x_{31}x_{13} + i x_{13}x_{31} = 0$, $(A_3 B_3)_{33} = -i x_{12}x_{21} + i x_{21}x_{12} = 0$, and every off-diagonal entry matches $Q_3(X)$ identically. Applying Lemma~\ref{lem:grenet} with $(w_1, w_2, w_3) = (3, 3, 3)$ yields an explicit $10 \times 10$ affine-linear matrix $M_{10}(X)$ with $\det(M_{10}(X)) = \HC_4(X)$.
+  \item Define over $\Z[X]$:
+  \[A_{3 \times 4}(X) \;=\; \begin{pmatrix} x_{32} & 0 & -x_{23} & 0 \\ x_{31} & x_{13} & 0 & 0 \\ 0 & x_{12} & x_{21} & 2 x_{12} \end{pmatrix}, \qquad B_{4 \times 3}(X) \;=\; \begin{pmatrix} x_{23} & x_{13} & 0 \\ 0 & -x_{31} & x_{21} \\ x_{32} & 0 & -x_{12} \\ 0 & x_{31} & 0 \end{pmatrix}.\]
+  Direct multiplication confirms $A_{3\times 4}(X) B_{4\times 3}(X) \equiv Q_3(X)$ over $\Z[X]$ (all three diagonals cancel, and entry $(3, 2)$ equals $-x_{12}x_{31} + 2 x_{12}x_{31} = x_{31}x_{12}$). Applying Lemma~\ref{lem:grenet} with $(w_1, w_2, w_3) = (3, 4, 3)$ yields an explicit $11 \times 11$ integer matrix $M_{11}(X)$ with $\det(M_{11}(X)) = \HC_4(X)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\noindent\emph{(Note: For $n = 3$, $\HC_3(X) = x_{01}x_{12}x_{20} + x_{02}x_{21}x_{10}$ already satisfies $\dc_{\Z}(\HC_3) = 3 < 7 = \dc_{\C}(\perm_3)$ via $\det\begin{pmatrix}-x_{10} & 0 & -x_{20} \\ 0 & x_{12} & x_{21} \\ x_{01} & x_{02} & 0\end{pmatrix} = \HC_3(X)$.)}
+
+\section{Exact Lower Bounds: $\dc_{\C}(\HC_4) \ge 10$ and $\dc_{\F_2}(\HC_4) \ge 10$}
+
+Throughout this section, let $\K = \overline{\F}$ be an algebraically closed field (of characteristic $\neq 2$ or $= 2$).
+
+\subsection{Step 1: Exact Dimension of $\Sing_{\K}(\HC_4)$ and Corank-$1$ at the Origin}
+
+Let $\Sing_{\K}(\HC_4) := \{x \in \K^{12} : \frac{\partial \HC_4}{\partial x_{uv}}(x) = 0 \;\forall\, 0 \le u \neq v \le 3\}$.
+
+\begin{lemma}[Exact Singular Locus Dimension via Torus Strata]\label{lem:sing}
+\[\dim_{\C} \Sing_{\C}(\HC_4) \;=\; 6 \;<\; 8, \qquad \dim_{\overline{\F}_2} \Sing_{\overline{\F}_2}(\HC_4) \;=\; 7 \;<\; 8.\]
+\end{lemma}
+
+\begin{proof}
+Partition $\K^{12}$ into all $2^{12} = 4{,}096$ disjoint torus strata $T_S := \{x \in \K^{12} : x_e \neq 0 \iff e \in S\}$ for $S \subseteq E(K_4)$. Every partial derivative of $\HC_4$ is an exact two-monomial binomial: for any arc $(u, v)$ with $\{a, b\} = \{0, 1, 2, 3\} \setminus \{u, v\}$,
+\[\frac{\partial \HC_4}{\partial x_{uv}} \;=\; x_{va} x_{ab} x_{bu} + x_{vb} x_{ba} x_{au}.\]
+On any fixed stratum $T_S$:
+\begin{enumerate}
+  \item If any derivative has \textbf{exactly one} monomial supported in $S$, that derivative reduces to a single non-vanishing Laurent monomial on $T_S$, so $\Sing_{\K}(\HC_4) \cap T_S = \emptyset$.
+  \item Otherwise, every active derivative has \textbf{both} monomials supported in $S$, producing a multiplicative binomial system $\prod_{v \in S} x_v^{V_{r, v}} = -1$ ($1 \le r \le q$) on the torus $(\K^*)^{|S|}$, where each row of the integer exponent matrix $V_S \in \{-1, 0, 1\}^{q \times |S|}$ is the difference of indicator vectors of the two surviving cubic monomials.
+  \item The torus homomorphism $\varphi_{V_S} \colon (\K^*)^{|S|} \to (\K^*)^q$ has kernel dimension $|S| - \rank_{\Q}(V_S)$ in \textbf{every} characteristic (the dimension of the kernel of an algebraic torus homomorphism equals the corank of the character-lattice map $\Z^q \to \Z^{|S|}$, which depends only on $\rank_{\Q}(V_S)$). Thus every non-empty fiber $\Sing_{\K}(\HC_4) \cap T_S$ has exact dimension $|S| - \rank_{\Q}(V_S)$.
+  \item \textbf{Exact Sign Obstructions Over $\C$ and Over $\R$:}
+  \begin{itemize}
+    \item Over $\C$, if there exists an exact integer vector $u \in \Z^q$ with $u^T V_S = 0$ and $u^T \mathbf{1}$ odd, raising the equations to powers $u_r$ and multiplying yields $+1 = \prod_{v \in S} x_v^0 = (-1)^{u^T \mathbf{1}} = -1$, a contradiction. On the full torus $S = E(K_4)$, the partial derivatives with respect to $x_{01}$, $x_{20}$, and $x_{12}$ yield the three equations
+    \[\frac{x_{12}x_{23}x_{30}}{x_{13}x_{32}x_{20}} = -1, \qquad \frac{x_{01}x_{13}x_{32}}{x_{03}x_{31}x_{12}} = -1, \qquad \frac{x_{23}x_{30}x_{01}}{x_{20}x_{03}x_{31}} = -1;\]
+    multiplying the first two and dividing by the third cancels every variable identically, giving $+1 = (-1)(-1)/(-1) = -1$ and proving $\Sing_{\C}(\HC_4) \cap T_{E(K_4)} = \emptyset$. (In characteristic $2$, $-1 = +1$, so $\mathbf{1} \in (\overline{\F}_2^*)^{|S|}$ always solves the system.)
+    \item Over $\R$, the stronger mod-$2$ condition that $V_S z \equiv \mathbf{1} \pmod 2$ be solvable over $\F_2$ is necessary, since every $x_v \in \R^*$ carries a sign $\sgn(x_v) = (-1)^{z_v} \in \{\pm 1\}$ (so $u^T V_S \in 2\Z^{|S|}$ with $u^T \mathbf{1}$ odd yields $+1 = (-1)^{u^T \mathbf{1}} = -1$).
+  \end{itemize}
+\end{enumerate}
+
+Exhaustive fraction-free Bareiss \texttt{BigInteger} evaluation across all $4{,}096$ strata (\texttt{CERT 1} of \nolinkurl{ChimeraPhase11ExactProofCertifier.java}) finds $805$ combinatorially feasible strata:
+\begin{itemize}
+  \item Exactly $1$ stratum has dimension $7$: the full torus $S = E(K_4)$ ($|S| = 12$, $\rank_{\Q}(V_S) = 5$), which is empty over $\C$ by the three-ratio contradiction above and realizes the $7$-dimensional rank-$1$ torus $x_{ij} = \alpha_i \beta_j$ over $\overline{\F}_2$.
+  \item All remaining $804$ strata have dimension $\le 6$. Thus $\dim_{\C} \Sing_{\C}(\HC_4) = 6$ (realized, in particular, on the $20$ coordinate $6$-planes, the $12$ non-coordinate cubic hypersurface strata with $|S| = 7$---one per directed arc $x_{da}$, defined by $\{x_{ab}x_{bc}x_{cd} + x_{ac}x_{cb}x_{bd} = 0\} \subset \C^7$ with $x_{ad}$ free---and the $8$ star-complement strata with $|S| = 9$, which are non-empty over $\C$ via $\sqrt{-1}$ but \textbf{empty over $\R$} because $V_S z \equiv \mathbf{1} \pmod 2$ is inconsistent).
+\end{itemize}
+
+Since $\Sing_{\K}(\HC_4) = \bigsqcup_S (\Sing_{\K}(\HC_4) \cap T_S)$ is a finite union of locally closed strata, $\dim_{\C} \Sing_{\C}(\HC_4) = 6 < 8$ and $\dim_{\overline{\F}_2} \Sing_{\overline{\F}_2}(\HC_4) = 7 < 8$.
+\end{proof}
+
+\begin{lemma}[Unconditional Corank-$1$ at the Origin]\label{lem:corank1}
+Let $A(X) = A_0 + \sum_{e=1}^{12} x_e A_e \in \K[X]^{m \times m}$ satisfy $\det(A(X)) = \HC_4(X)$. Then $\rank(A_0) = m - 1$.
+\end{lemma}
+
+\begin{proof}
+Since $\HC_4(0) = 0$, $\rank(A_0) \le m - 1$. The determinantal variety $\Delta_{m - 2} = \{M \in \K^{m \times m} : \rank(M) \le m - 2\}$ is irreducible of codimension $(m - (m - 2))^2 = 4$ over every field $\K$. At every $x \in A^{-1}(\Delta_{m - 2})$, all $(m - 1) \times (m - 1)$ minors of $A(x)$ vanish, so $\nabla \det(A(x)) = 0$ and $A^{-1}(\Delta_{m - 2}) \subseteq \Sing_{\K}(\HC_4)$. If $\rank(A_0) \le m - 2$, then $0 \in A^{-1}(\Delta_{m - 2}) \neq \emptyset$, so by the Affine Dimension Theorem (cf.\ Alper--Bogart--Velasco 2017, Proposition~2.1), $\dim_{\K} \Sing_{\K}(\HC_4) \ge 12 - 4 = 8$, contradicting Lemma~\ref{lem:sing}.
+\end{proof}
+
+\subsection{Step 2: Field-Universal Corank-$1$ Normal Form \& Quadratic-Form Descent}
+
+By Lemma~\ref{lem:corank1}, multiplying $A(X)$ on the left and right by constant matrices in $\GL_m(\K)$ puts $A(X)$ in \textbf{corank-$1$ normal form} ($h := m - 1$):
+\[A(X) \;=\; \begin{pmatrix} \ell(X) & -b(X) \\ c(X) & I_h - D(X) \end{pmatrix},\]
+where $\ell(X) \in \K[X]_1$, $b(X) \in \K[X]_1^{1 \times h}$, $c(X) \in \K[X]_1^{h \times 1}$, and $D(X) \in \K[X]_1^{h \times h}$ are homogeneous linear forms. Expanding $\HC_4(X) = \det(I_h - D(X))\!\left(\ell(X) + \sum_{k=0}^\infty b(X) D(X)^k c(X)\right)$ in $\K[[X]]$ degree by degree gives:
+\begin{equation}\label{eq:taylor}
+\ell \equiv 0, \qquad b c \equiv 0, \qquad b D c \equiv 0, \qquad b D^2 c \equiv \HC_4(X).
+\end{equation}
+
+Define the \textbf{endpoint map} $\Phi \colon \K^{12} \to W := \K^h \oplus \K^h$ by $\Phi(y) = (b(y)^T, c(y))$, with \textbf{endpoint kernel} $K := \ker(\Phi)$, image $U := \operatorname{im}(\Phi)$, and $a := \dim U = 12 - \dim K$. For every $z \in K$, $b(z) = c(z) = 0$, so $\HC_4(z + y) = b(y) D(z + y)^2 c(y)$ starts at degree $2$ in $y$; hence $K \subseteq \Sing_{\K}(\HC_4)$, and its degree-$2$ Taylor term is the quadratic form:
+\[Q_z(y) \;=\; b(y) D(z)^2 c(y),\]
+with bilinear polarization $H_z(y, y') := Q_z(y + y') - Q_z(y) - Q_z(y') = b(y) D(z)^2 c(y') + b(y') D(z)^2 c(y)$ (valid in every characteristic without dividing by $2$).
+
+\begin{definition}[Quadratic Rank]\label{def:qrank}
+For any quadratic form $Q \colon \K^N \to \K$ with bilinear polarization $B_Q(y, y') = Q(y + y') - Q(y) - Q(y')$, define its \textbf{radical} $\Rad(Q) := \{v \in \ker(B_Q) : Q(v) = 0\}$ and its \textbf{quadratic rank}:
+\[\rho^{\mathrm{quad}}(Q) \;:=\; N - \dim_{\K} \Rad(Q).\]
+When $\operatorname{char}(\K) \neq 2$, $\Rad(Q) = \ker(B_Q)$ and $\rho^{\mathrm{quad}}(Q) = \rank(B_Q)$. When $\operatorname{char}(\K) = 2$, $Q|_{\ker(B_Q)}$ is Frobenius-additive ($Q(u + v) = Q(u) + Q(v)$, $Q(\lambda v) = \lambda^2 Q(v)$); since $\K$ is algebraically closed, $\Rad(Q)$ has codimension $0$ or $1$ in $\ker(B_Q)$, giving:
+\begin{equation}\label{eq:qrank}
+\rho^{\mathrm{quad}}(Q) \;=\; \rank(B_Q) + \mathbf{1}\!\left[Q|_{\ker(B_Q)} \not\equiv 0\right].
+\end{equation}
+\end{definition}
+
+\begin{lemma}[Field-Universal Quadratic-Form Descent Lemma]\label{lem:descent}
+Over every algebraically closed field $\K$ (including $\C$ and $\overline{\F}_2$), let $A(X)$ be an $m \times m$ lift of $\HC_4$ in corank-$1$ normal form with endpoint kernel $K = \ker(\Phi)$, and set $\rho^{\mathrm{quad}}_K := \max_{z \in K} \rho^{\mathrm{quad}}(Q_z)$. Then:
+\begin{equation}\label{eq:descent}
+m \;\ge\; 13 - \dim(K) + \left\lceil \frac{\rho^{\mathrm{quad}}_K}{2} \right\rceil.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Equip $W = \K^h \oplus \K^h$ with the canonical quadratic form $\widetilde{Q}(\beta, \gamma) := \beta^T \gamma$ and its non-degenerate symmetric polarization $\langle (\beta, \gamma), (\beta', \gamma') \rangle := \beta^T \gamma' + (\beta')^T \gamma$.
+\begin{enumerate}
+  \item By~\eqref{eq:taylor}, $b(y) c(y) \equiv 0$, so $\widetilde{Q}|_U \equiv 0$. Polarizing gives $U \subseteq U^\perp$, hence $\dim(U^\perp / U) = 2h - 2a = 2(h - a)$.
+  \item For any $v \in U^\perp$ and $u \in U$,
+  \[\widetilde{Q}(v + u) \;=\; \widetilde{Q}(v) + \langle v, u \rangle + \widetilde{Q}(u) \;=\; \widetilde{Q}(v) + 0 + 0 \;=\; \widetilde{Q}(v).\]
+  Thus \textbf{$\widetilde{Q}$ descends to a well-defined quadratic form $\overline{Q}$ on the $2(h - a)$-dimensional quotient $U^\perp / U$ in every characteristic (including characteristic $2$)}.
+  \item For any $z \in K$, define $M_z \colon W \to W$ by $M_z(\beta, \gamma) := (D(z)^T \beta, D(z)\gamma)$. Expanding $b(z + y) D(z + y) c(z + y) \equiv 0$ from~\eqref{eq:taylor} to degree $1$ in $z$ and degree $2$ in $y$ gives $b(y) D(z) c(y) \equiv 0$; polarizing gives $\langle M_z(\Phi(y)), \Phi(y') \rangle = 0$ for all $y, y' \in \K^{12}$, so $M_z(U) \subseteq U^\perp$.
+  \item Defining $\psi_z \colon \K^{12} \to U^\perp / U$ by $\psi_z(y) := M_z(\Phi(y)) \bmod U$, we obtain
+  \[Q_z(y) \;=\; (D(z)^T b(y)^T)^T (D(z) c(y)) \;=\; \widetilde{Q}\big(M_z(\Phi(y))\big) \;=\; \overline{Q}\big(\psi_z(y)\big).\]
+  Hence $\ker(\psi_z) \subseteq \Rad(Q_z)$, so $\rho^{\mathrm{quad}}(Q_z) = 12 - \dim \Rad(Q_z) \le \rank(\psi_z) \le \dim(U^\perp / U) = 2(h - a)$.
+\end{enumerate}
+Substituting $h = m - 1$ and $a = 12 - \dim(K)$ yields $2(m - 13 + \dim(K)) \ge \rho^{\mathrm{quad}}(Q_z)$, proving~\eqref{eq:descent}.
+\end{proof}
+
+\subsection{Step 3: Torus Degeneration \& Zero-Randomness Certification of All $772$ Coordinate Kernels}
+
+\begin{lemma}[Zariski Closedness \& Torus Degeneration]\label{lem:torus}
+\begin{enumerate}
+  \item For every integer $r \ge 0$, the locus $\mathcal{Q}_{\le r} := \{Q : \rho^{\mathrm{quad}}(Q) \le r\}$ is Zariski closed over every algebraically closed field $\K$.
+  \item For every $d$-dimensional linear subspace $K \subseteq \Sing_{\K}(\HC_4)$, there exists a $d$-dimensional \textbf{coordinate subspace} $K_0 \subseteq \Sing_{\K}(\HC_4)$ with $\rho^{\mathrm{quad}}_{K_0} \le \rho^{\mathrm{quad}}_K$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\begin{enumerate}
+  \item $\rho^{\mathrm{quad}}(Q) \le r$ holds iff there exists $L \in \Gr(12 - r, 12)$ with $Q|_L \equiv 0$ and $B_Q(L, \K^{12}) = 0$. The incidence variety $\mathcal{I}_r = \{(Q, L) : Q|_L \equiv 0,\; B_Q(L, \K^{12}) = 0\}$ is closed, and because $\Gr(12 - r, 12)$ is projective (proper over $\K$), $\mathcal{Q}_{\le r} = \pi_1(\mathcal{I}_r)$ is Zariski closed.
+  \item The row-and-column torus $T = (\K^*)^8$ acts by $(r, c) \cdot x_{ij} = r_i c_j x_{ij}$, scaling $\HC_4$ by $\prod_i r_i c_i \neq 0$, hence stabilizing $\Sing_{\K}(\HC_4)$ and preserving $\rho^{\mathrm{quad}}(Q_z)$. The $1$-parameter subgroup $\lambda(t)$ with $r_i(t) = t^i, c_j(t) = t^{4j}$ ($0 \le i, j \le 3$) assigns the $12$ variables $x_{ij}$ ($i \neq j$) the \textbf{pairwise distinct} weights $\{1, 2, 3, 4, 6, 7, 8, 9, 11, 12, 13, 14\}$. Taking the flat limit $K_0 := \lim_{t \to 0} \lambda(t) \cdot K \in \Gr(d, 12)$ produces a $\lambda(\K^*)$-invariant (hence coordinate!) subspace $K_0 \subseteq \Sing_{\K}(\HC_4)$ of dimension $d$. By~(1), $\rho^{\mathrm{quad}}_{K_0} \le \rho^{\mathrm{quad}}_K$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\subsubsection*{Completion of Proof of Theorem~\ref{thm:main}(1)--(3)}
+By Lemmas~\ref{lem:corank1}, \ref{lem:descent}, and~\ref{lem:torus}:
+\[\dc_{\K}(\HC_4) \;\ge\; \min_{\substack{K_0 \subseteq \Sing_{\K}(\HC_4) \\ K_0 \text{ coordinate}}} \left(13 - \dim(K_0) + \left\lceil \frac{\rho^{\mathrm{quad}}_{K_0}(\K)}{2} \right\rceil\right).\]
+Exactly $772$ of the $4{,}096$ coordinate subspaces lie in $\Sing_{\K}(\HC_4)$. Our deterministic, zero-randomness certifier (\texttt{CERT 2} of \nolinkurl{ChimeraPhase11ExactProofCertifier.java}) evaluates exact fraction-free \texttt{BigInteger} Hessian ranks at deterministic prime points $z_v = p_v$ over $\Q/\C$ and exact $\F_{2^{16}}$ Hessian ranks plus radical checks~\eqref{eq:qrank} over $\overline{\F}_2$, certifying the identical distribution across all $772$ kernels:
+\[\{10: 100,\quad 11: 420,\quad 12: 240,\quad 13: 12\} \qquad \text{over BOTH } \C \text{ and } \overline{\F}_2.\]
+
+\noindent\textbf{Explicit Pure-$\F_2$ Check on the $4$ Critical Star Kernels:} Over $\overline{\F}_2$, $768$ kernels already yield $\ge 10$ via $\rank_{\F_2}(H_z)$ alone. The remaining $4$ kernels are the vertex-star $6$-planes (Orbit \texttt{\#7}), e.g., $K_0 = \operatorname{span}\{x_{01}, x_{02}, x_{03}, x_{10}, x_{20}, x_{30}\}$. At $z = \mathbf{1}_{K_0} = (1, 1, 1, 1, 1, 1)$, the quadratic form on the $6$ complementary variables splits into two disjoint $3$-cycles:
+\begin{equation}\label{eq:star}
+Q_{\mathbf{1}}(y) \;=\; (y_{12}y_{23} + y_{23}y_{31} + y_{31}y_{12}) + (y_{13}y_{32} + y_{32}y_{21} + y_{21}y_{13}).
+\end{equation}
+Each $3 \times 3$ Hessian block is $J_3 - I_3$, which over $\F_2$ has rank $2$ and kernel spanned by $(1, 1, 1)^T$, giving $\rank_{\F_2}(H_{\mathbf{1}}) = 4$. Evaluating $Q_{\mathbf{1}}$ on the kernel vector $v = e_{12} + e_{23} + e_{31} \in \ker_{\F_2}(H_{\mathbf{1}})$ gives $Q_{\mathbf{1}}(v) = 1 + 1 + 1 \equiv 1 \pmod 2 \neq 0$. By~\eqref{eq:qrank}, $\rho^{\mathrm{quad}}_{\overline{\F}_2}(Q_{\mathbf{1}}) = 4 + 1 = 5$, forcing $m \ge 13 - 6 + \lceil 5/2 \rceil = 10$. Combined with Proposition~\ref{prop:lifts}, $\dc_{\C}(\HC_4) = \dc_{\F_2}(\HC_4) = 10$. $\square$
+
+\section{Complete Dim-$6$ Real Obstruction (Proof of Theorem~\ref{thm:main}(4))}
+
+Under $\Aut(\HC_4) = S_4 \times \Z_2$ (order $48$), the $100$ tight $m = 10$ coordinate kernels collapse into $7$ symmetry orbits (\texttt{CERT 3}), listed in Table~\ref{tab:orbits}.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}cccccll@{}}
+\toprule
+Orbit & Size & $\dim(K_0)$ & $\rho_{\C}$ & $\rho^{\mathrm{quad}}_{\F_2}$ & Representative $K_0$ & Real $10 \times 10$ Status \\
+\midrule
+\texttt{\#1} & $8$ & $3$ & $0$ & $0$ & $\{x_{01}, x_{02}, x_{03}\}$ & Open ($\dim \le 5$) \\
+\texttt{\#2} & $24$ & $4$ & $2$ & $2$ & $\{x_{01}, x_{02}, x_{10}, x_{12}\}$ & Obstructed ($\gcd = 1$, over $\C$) \\
+\texttt{\#3} & $24$ & $5$ & $4$ & $4$ & $\{x_{01}, x_{02}, x_{03}, x_{12}, x_{13}\}$ & Numerically obstructed (\texttt{1.09e-2}) \\
+\textbf{\texttt{\#4}} & \textbf{12} & \textbf{6} & \textbf{6} & \textbf{6} & $\{x_{01}, x_{02}, x_{03}, x_{10}, x_{12}, x_{13}\}$ & \textbf{Impossible (Thm.~\ref{thm:spinor})} \\
+\texttt{\#5} & $24$ & $5$ & $4$ & $4$ & $\{x_{01}, x_{02}, x_{03}, x_{10}, x_{20}\}$ & Numerically obstructed (\texttt{2.85e-2}) \\
+\textbf{\texttt{\#6}} & \textbf{4} & \textbf{6} & \textbf{6} & \textbf{6} & $\{x_{01}, x_{02}, x_{10}, x_{12}, x_{20}, x_{21}\}$ & \textbf{Impossible (Thm.~\ref{thm:spinor})} \\
+\textbf{\texttt{\#7}} & \textbf{4} & \textbf{6} & \textbf{6} & \textbf{5} & $\{x_{01}, x_{02}, x_{03}, x_{10}, x_{20}, x_{30}\}$ & \textbf{Impossible (Lem.~\ref{lem:sylvester})} \\
+\bottomrule
+\end{tabular}
+\caption{Classification of the $100$ tight $m = 10$ coordinate kernels into $7$ symmetry orbits under $\Aut(\HC_4) = S_4 \times \Z_2$.}\label{tab:orbits}
+\end{table}
+
+\begin{lemma}[Real Sylvester-Endpoint Theorem --- Kills Orbit \texttt{\#7}]\label{lem:sylvester}
+For any real $m \times m$ corank-$1$ normal-form lift of $\HC_4$ with real endpoint kernel $K$ of dimension $d$, every $z \in K$ satisfies $m \ge 13 - d + \max(n_+(H_z), n_-(H_z))$, where $(n_+, n_-)$ is the real Sylvester inertia of $H_z$.
+\end{lemma}
+
+\begin{proof}
+Over $\R$, $\widetilde{Q}(\beta, \gamma) = \beta^T \gamma$ on $\R^h \oplus \R^h$ has neutral signature $(h, h)$, so $\overline{Q}$ on $U^\perp / U \cong \R^{2(h - a)}$ has exact signature $(h - a, h - a)$. Since $Q_z = \overline{Q} \circ \psi_z$ is a real linear pullback, Sylvester's Law of Inertia forces $\max(n_+(H_z), n_-(H_z)) \le h - a = m - 13 + d$. On Orbit \texttt{\#7} at $z = \mathbf{1}_{K_0}$, each $J_3 - I_3$ block of~\eqref{eq:star} has real eigenvalues $\{-1, -1, +2\}$, so $H_{\mathbf{1}}$ has exact inertia $(2+, 4-)$, forcing $m \ge 13 - 6 + 4 = 11$.
+\end{proof}
+
+\begin{theorem}[Spinor Factorization Obstruction --- Kills Orbits \texttt{\#6} and \texttt{\#4}]\label{thm:spinor}
+Let $Q(z) \in \R[z_1, \dots, z_6]_2^{3 \times 3}$ have $\det(Q(z)) \not\equiv 0$, and let $J_3 = \begin{pmatrix} 0 & I_3 \\ I_3 & 0 \end{pmatrix}$. If there exists $\Psi(z) \in \R[z]_1^{6 \times 6}$ satisfying
+\begin{equation}\label{eq:spinor1}
+\Psi(z)^T J_3 \Psi(z) \;=\; \begin{pmatrix} 0 & Q(z) \\ Q(z)^T & 0 \end{pmatrix},
+\end{equation}
+then $\det(Q(z))$ factors in $\R[z]$ as
+\begin{equation}\label{eq:spinor2}
+\det(Q(z)) \;=\; h_1(z)\, h_2(z)\, \big(\sigma_1(z) \cdot \sigma_2(z)\big)^2,
+\end{equation}
+where $h_1, h_2 \in \R[z]$ are homogeneous with $\deg(h_1), \deg(h_2) \in \{1, 3\}$ and $\sigma_1, \sigma_2 \in \R[z]^4$.
+\end{theorem}
+
+\begin{proof}
+Pick $z_0 \in \R^6$ with $\det(Q(z_0)) \neq 0$, write $\Psi = [\Psi_1 \mid \Psi_2]$, and set $M_0 := [\Psi_1(z_0) \mid \Psi_2(z_0) Q(z_0)^{-1}] \in \R^{6 \times 6}$. By~\eqref{eq:spinor1}, $M_0^T J_3 M_0 = J_3$, so $g_0 := M_0^{-1} \in O(3, 3; \R)$. Replacing $\Psi$ by $g_0 \Psi = \begin{pmatrix} P & R \\ S & T \end{pmatrix}$ preserves~\eqref{eq:spinor1} and gives $g_0 \Psi(z_0) = \diag(I_3, Q(z_0))$, explicitly certifying $\det P(z) \not\equiv 0$ and $\det T(z) \not\equiv 0$ simultaneously.
+
+From the $(1, 1)$-block of~\eqref{eq:spinor1}, $P^T S + S^T P = 0$, so $K_1 := S P^{-1} \in \R(z)^{3 \times 3}$ is skew-symmetric with axial vector $u = (u_1, u_2, u_3)^T \in \R(z)^3$ ($K_1 x = u \times x$). By Cramer's rule, $\tilde{\sigma}_1 := \det(P) \cdot (1, u_1, u_2, u_3) \in \R[z]^4$ consists of cubic $3 \times 3$ minors of $\binom{P}{S}$, and Jacobi's minor theorem gives $\det(P) u_p u_q \in \R[z]$ for all $p, q$. Factoring $\tilde{\sigma}_1 = g_1 \sigma_1$ with $g_1 = \gcd(\tilde{\sigma}_1)$ and primitive $\sigma_1 \in \R[z]^4$ gives $\det(P) = g_1 \sigma_{1,0}$ and $\sigma_{1,0} \mid g_1 \sigma_{1,p} \sigma_{1,q}$ for all $p, q$; by primitivity, $\sigma_{1,0} \mid g_1$, so $\det(P) = h_1 \sigma_{1,0}^2$ with $\deg(h_1) + 2\deg(\sigma_{1,0}) = 3 \implies \deg(h_1) \in \{1, 3\}$. Symmetrically, $K_2 := R T^{-1}$ has axial vector $v$ and primitive spinor $\sigma_2$ with $\det(T) = h_2 \sigma_{2,0}^2$ and $\deg(h_2) \in \{1, 3\}$.
+
+From the $(1, 2)$-block of~\eqref{eq:spinor1}, $Q = P^T (I_3 - K_1 K_2) T$. Since $(I_3 - K_1 K_2)x = (1 + u \cdot v)x - (u \cdot x)v$, the matrix determinant lemma gives $\det(I_3 - K_1 K_2) = (1 + u \cdot v)^2$. Multiplying $\det(P)\det(T)(1 + u \cdot v)^2$ yields~\eqref{eq:spinor2}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(4)]
+Let $K \subseteq \Sing_{\R}(\HC_4)$ be any $6$-dimensional real endpoint kernel. By Lemma~\ref{lem:sing}, $\Sing_{\R}(\HC_4) = \bigsqcup_S (\Sing_{\R}(\HC_4) \cap T_S)$ excludes both $S = E(K_4)$ and the $8$ star-complement strata with $|S| = 9$ (all $9$ fail real mod-$2$ sign consistency). Hence $K$ lies in the finite union of Zariski closures of the remaining real strata, whose only $6$-dimensional components are the $20$ coordinate $6$-planes and the $12$ irreducible cubic hypersurfaces $\{F = 0\} \subset \C^7$ ($F \cong \HC_3$). By irreducibility of $K$ (its complexification $K_{\C}$ is Zariski-irreducible and $K$ is Zariski-dense in $K_{\C}$), $K_{\C}$ must lie in a single component; by Hilbert's Nullstellensatz, no linear hyperplane $\{\ell = 0\} \subset \C^7$ lies in $\{F = 0\}$ since $F$ is irreducible of degree $3$. Thus $K$ is one of the $20$ coordinate $6$-planes:
+\begin{itemize}
+  \item \textbf{Orbit \texttt{\#7} ($4$ planes):} Ruled out by Lemma~\ref{lem:sylvester}.
+  \item \textbf{Orbit \texttt{\#6} ($4$ planes):} For the table representative $K_0 = \{x_{01}, x_{02}, x_{10}, x_{12}, x_{20}, x_{21}\}$, pairing rows $(x_{03}, x_{13}, x_{23})$ against columns $(x_{30}, x_{31}, x_{32})$ gives $\det(Q_6(z)) = (x_{01}x_{12}x_{20})^2 + (x_{02}x_{21}x_{10})^2$. Over $\C$ this factors into the two conjugate coprime-monomial cubics $x_{01}x_{12}x_{20} \pm i x_{02}x_{21}x_{10}$ (each irreducible over $\C$ and non-real), so $\det(Q_6(z))$ is irreducible of degree $6$ in $\R[z]$, contradicting~\eqref{eq:spinor2} since $\deg(h_1), \deg(h_2) \in \{1, 3\}$.
+  \item \textbf{Orbit \texttt{\#4} ($12$ planes):} For $K_0 = \{x_{01}, x_{02}, x_{03}, x_{10}, x_{12}, x_{13}\}$, pairing rows $(x_{20}, x_{21}, x_{23})$ against columns $(x_{30}, x_{31}, x_{32})$ gives $\det(Q_4(z)) = x_{01}x_{10}\big((x_{03}x_{12})^2 + (x_{02}x_{13})^2\big)$, which is square-free in $\R[z]$, forcing $\deg(\sigma_1 \cdot \sigma_2) = 0$ and $\deg(h_1) = \deg(h_2) = 3$; yet $(x_{03}x_{12})^2 + (x_{02}x_{13})^2$ is irreducible of degree $4$ in $\R[z]$ (its two complex factors $x_{03}x_{12} \pm i x_{02}x_{13}$ are irreducible over $\C$ and non-real) and cannot divide a cubic factor. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Reproducible Zero-Randomness Verification and Provenance}
+
+All finite audits in Lemma~\ref{lem:sing}, Lemma~\ref{lem:torus}, and Proposition~\ref{prop:lifts} are verified deterministically in \texttt{ChimeraPhase11ExactProofCertifier.java} (pure JDK, zero external dependencies, runtime \texttt{0.08 s}), available at \url{https://github.com/CH-Abhinav/Chimera}:
+
+\begin{verbatim}
+javac -d build src/finding1_dc_hc4/ChimeraPhase11ExactProofCertifier.java
+java -cp build ChimeraPhase11ExactProofCertifier
+\end{verbatim}
+
+\begin{itemize}
+  \item \textbf{CERT 1:} Exact fraction-free Bareiss \texttt{BigInteger} ranks across all \texttt{4,096 / 4,096} strata $\implies$ \texttt{805} combinatorially feasible strata, $\dim_{\overline{\F}_2} \Sing(\HC_4) = 7$, and real mod-$2$ sign check yielding $\dim_{\R} \Sing(\HC_4) = 6$ (paired with the explicit three-ratio contradiction on $E(K_4)$ proving $\dim_{\C} \Sing(\HC_4) = 6$).
+  \item \textbf{CERT 2:} Deterministic exact certification of all \texttt{772 / 772} coordinate subspaces in $\Sing(\HC_4)$ over $\Q/\C$ (\texttt{BigInteger}) and $\F_{2^{16}}$ + pure-$\F_2$ verification of~\eqref{eq:star} at $z = \mathbf{1}$.
+  \item \textbf{CERT 3:} Exact $\Aut(\HC_4) = S_4 \times \Z_2$ orbit classification of all $100$ tight $m = 10$ kernels into $7$ orbits.
+  \item \textbf{CERT 4:} Exhaustive \texttt{0 / 4,096} error verification of $\det(M_{10}(X)) = \HC_4(X)$ over $\F_2$, plus deterministic checks of $M_{10}$ over $\F_{10^9+9}$ ($p \equiv 1 \pmod 4$) and $M_{11}$ over $\F_{10^9+7}$ ($p \equiv 3 \pmod 4$, where $-1$ is a non-square). Total runtime: \texttt{0.08 s}.
+\end{itemize}
+
+\noindent\textbf{Provenance / AI Disclosure.} Exploratory searches, verification scripts, and manuscript drafting were developed in collaboration with large language models (Gemini). Every algebraic identity, proof step, and deterministic \texttt{BigInteger}/finite-field certificate was verified line by line and is independently reproducible from the companion Java certifier.
+
+\section{References}
+
+\begin{enumerate}
+  \item J.~Alper, T.~Bogart, and M.~Velasco, \emph{A lower bound for the determinantal complexity of a hypersurface}, Foundations of Computational Mathematics \textbf{17}(3) (2017), 829--836 (\texttt{arXiv:1505.02205}). \emph{(Proves $\dc_{\C}(\perm_3) = 7$.)}
+  \item J.-Y.~Cai, X.~Chen, and D.~Li, \emph{Quadratic lower bound for permanent vs.\ determinant in any characteristic}, Computational Complexity \textbf{19}(1) (2010), 37--56.
+  \item B.~Grenet, \emph{An upper bound for the permanent versus determinant problem}, Manuscript, 2011.
+  \item T.~Mignon and N.~Ressayre, \emph{A quadratic bound for the determinant and permanent problem}, International Mathematics Research Notices \textbf{2004}(79) (2004), 4241--4253.
+  \item K.~Sheshadri, \emph{The determinantal complexity of the $4 \times 4$ permanent is $15$}, \texttt{arXiv:2611.06658} (v1 Nov 2026; v3 Dec 2026).
+  \item L.~G.~Valiant, \emph{Completeness classes in algebra}, Proc.\ 11th ACM STOC (1979), 249--261.
+\end{enumerate}
+
+\end{document}

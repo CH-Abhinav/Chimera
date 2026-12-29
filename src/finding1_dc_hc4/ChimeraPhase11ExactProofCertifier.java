@@ -357,7 +357,7 @@ public class ChimeraPhase11ExactProofCertifier {
                     oid++, orb.size(), rep.dim(), rep.rhoQ(), rep.rhoQuadF2(), formatMask(rep.mask()));
         }
         System.out.println("\n  NOTE FOR dc_R(HC_4) = 10 vs. 11:");
-        System.out.println("    Orbit #1 (the vertex-star dim=6 kernel {x01,x02,x03,x10,x20,x30}) is literally the EXACT kernel");
+        System.out.println("    Orbit #7 (the vertex-star dim=6 kernel {x01,x02,x03,x10,x20,x30}) is literally the EXACT kernel");
         System.out.println("    realized by our M_10(X) over C & F_2 (where Q_3 = A_3 B_3 is provably IMPOSSIBLE over R!).");
         System.out.printf("    Testing whether ANY of these %d orbits admits a real 10x10 lift will settle dc_R(HC_4) = 10 vs 11!%n",
                 orbits.size());

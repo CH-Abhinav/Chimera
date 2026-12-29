@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\SWAP}{\operatorname{SWAP}}
+\newcommand{\VertRank}{\operatorname{VertRank}}
+\newcommand{\HorizRank}{\operatorname{HorizRank}}
+
+\title{Characteristic-$2$ Nilpotent Crossing Contraction for Boolean Tensor Networks}
+\author{Abhinav Ch\\Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Over $\R$, decomposing a $\lambda$-bit planar wire crossing $\SWAP^{\otimes \lambda}$ via the Bell-state singlet projector produces $\lambda + 1$ layers whose worst-case vertical/horizontal cut rank grows with exponent $c_{\R} = \frac{1}{2} + \frac{1}{4}\log_2(3) \approx 0.8962406$. We show that over fields of characteristic $2$ ($\F_2$ and its extensions $\F_{2^k}$---the natural coefficient rings for $\oplus$-3-SAT, Valiant--Vazirani randomized SAT, and Cut\&Count Hamiltonicity / sparse TSP), the crossing operator splits as $\SWAP = I \oplus M_1$ with $M_1^2 = 0$, yielding an exact algebraic-combinatorial rank theory. We prove exact horizontal--vertical duality $\HorizRank_{\F_2}(O_j) = \VertRank_{\F_2}(O_{\lambda - j})$, derive a closed-form Wilson--Lucas rank formula in terms of subset-inclusion matrices $W_{s - j, s}(\lambda - t)$, determine the exact asymptotic crossing contraction constant $c_{\F_2} = 2 - \frac{3}{4}\log_2(3) = H(1/4) \approx 0.8112781$ (a $1.909\times$ reduction in recursion depth: $12$ levels vs.\ $22$ to reduce the exponent from $1.00$ to $\le 0.10$), and classify all $|\GL_2(\F_2)| = 6$ rank-$(1,1)$ single-wire splits over $\F_2$.
+\end{abstract}
+
+\section{Introduction}
+
+In Anthropic's October 2026 Lean~4--formalized subexponential algorithm for \texttt{\#3-SAT} (\emph{``A $2^{o(n)}$ Time Algorithm for 3-SAT''}), a central mechanism is decomposing a $\lambda$-bit planar wire crossing $\SWAP^{\otimes \lambda}$ over $\R$ via the Bell-state singlet projector:
+\[\SWAP \;=\; I - 2 |\psi^-\rangle\langle\psi^-|, \qquad |\psi^-\rangle = \frac{|01\rangle - |10\rangle}{\sqrt{2}}.\]
+Expanding $\SWAP^{\otimes \lambda} = \sum_{j=0}^{\lambda} O_j^{(\R)}$ into $\lambda + 1$ layers yields vertical and horizontal cut ranks $\VertRank_{\R}(O_j^{(\R)}) = \sum_{s=j}^{\lambda} \binom{\lambda}{s} 3^{\lambda - s}$ and $\HorizRank_{\R}(O_j^{(\R)}) = \sum_{r=0}^{j} \binom{\lambda}{r} 3^r$, whose worst-case crossing rank exponent converges at $j = \lambda / 2$ to:
+\[c_{\R} \;=\; \frac{1}{2} + \frac{1}{4}\log_2(3) \;\approx\; 0.8962406.\]
+
+We prove that over \textbf{fields of characteristic $2$} ($\F_2$ and its extensions $\F_{2^k}$---the natural coefficient rings for $\oplus$-3-SAT, Valiant--Vazirani randomized SAT, and Cygan et al.\ Cut\&Count Hamiltonicity / small-weight sparse TSP), the crossing operator $\SWAP = I \oplus M_1$ collapses into a \textbf{nilpotent Jordan split} ($M_1^2 = 0$), yielding an exact closed-form rank theory and a strictly smaller asymptotic crossing exponent.
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+Define $M_1 := \SWAP \oplus I \in \F_2^{4 \times 4}$ ($M_1^2 = 0$), and expand $\SWAP^{\otimes \lambda} = \bigoplus_{j=0}^{\lambda} O_j$ over $\F_2$, where $O_j$ sums all $\binom{\lambda}{j}$ tensor placements of $j$ copies of $M_1$ and $\lambda - j$ copies of $I$. Then:
+\begin{enumerate}
+  \item \textbf{Exact Horizontal--Vertical Duality:} For all $\lambda \ge 1$ and $0 \le j \le \lambda$,
+  \[\HorizRank_{\F_2}(O_j) \;=\; \VertRank_{\F_2}(O_{\lambda - j}).\]
+  \item \textbf{Exact Wilson--Lucas Rank Formula:} Letting $W_{r, s}(m) \in \F_2^{\binom{m}{r} \times \binom{m}{s}}$ be the subset-inclusion matrix ($W_{r,s}[A, B] = \mathbf{1}[A \subseteq B]$),
+  \[\VertRank_{\F_2}(O_j) \;=\; \sum_{t=0}^{\lambda - j} \binom{\lambda}{t} 2^t \sum_{s=j}^{\lambda - t} \rank_{\F_2}\!\big(W_{s - j,\, s}(\lambda - t)\big),\]
+  where $\rank_{\F_2}(W_{r, s}(m))$ is given explicitly by Wilson's (1990) diagonal form and Lucas's theorem.
+  \item \textbf{Exact Asymptotic Crossing Contraction Constant:}
+  \[\begin{aligned}
+  c_{\F_2} &:=\; \lim_{\lambda \to \infty} \max_{0 \le j \le \lambda} \frac{\log_2 \min\!\big(\VertRank_{\F_2}(O_j),\, \HorizRank_{\F_2}(O_j)\big)}{2\lambda} \\
+           &=\; 2 - \frac{3}{4}\log_2(3) \;=\; H\!\left(\frac{1}{4}\right) \;\approx\; 0.8112781,
+  \end{aligned}\]
+  reducing the recursion depth of complete-graph tensor-network contraction by a factor of $\frac{\ln(c_{\F_2})}{\ln(c_{\R})} \approx 1.909\times$ (\texttt{12} levels vs.\ \texttt{22} to reduce the exponent from $1.00$ to $\le 0.10$).
+  \item \textbf{Complete Classification of Rank-$(1, 1)$ Single-Wire Splits Over $\F_2$:} Every decomposition $\SWAP = M_0 \oplus M_1$ with $\HorizRank_{\F_2}(M_0) = 1$ and $\VertRank_{\F_2}(M_1) = 1$ has $M_0 = A \otimes A^{-1}$ in the vertical cut for one of the $|\GL_2(\F_2)| = 6$ invertible $2 \times 2$ matrices, all locally conjugate with identical exponent $H(1/4)$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{(Scope Note: Theorem~\ref{thm:main} is an exact algebraic-combinatorial theorem about $\SWAP^{\otimes \lambda}$ over characteristic $2$; it is completely independent of the peer-review status of the October 2026 ETH refutation manuscripts, and like the characteristic-$0$ contraction, its full recursive $2^{o(n)}$ crossover remains asymptotic.)}
+
+\section{Exact Horizontal--Vertical Duality and the Wilson--Lucas Formula}
+
+Write the $4 \times 4$ single-wire $\SWAP$ matrix in the \textbf{vertical cut} (\texttt{row = (a, b)}, \texttt{col = (c, d)}, entry $1$ iff $a = d$ and $b = c$) and \textbf{horizontal cut} (\texttt{row = (a, c)}, \texttt{col = (b, d)}). Over $\F_2$, the nilpotent operator $M_1 = \SWAP \oplus I$ is:
+\[M_1 \;=\; \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & 1 & 1 & 0 \\ 0 & 1 & 1 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix} \in \F_2^{4 \times 4}, \qquad M_1^2 \;=\; 0.\]
+
+\begin{theorem}[Exact Horizontal--Vertical Duality Over $\F_2$]\label{thm:duality}
+For every $\lambda \ge 1$ and every $0 \le j \le \lambda$, $\HorizRank_{\F_2}(O_j) = \VertRank_{\F_2}(O_{\lambda - j})$.
+\end{theorem}
+
+\begin{proof}
+Express $I$ and $M_1$ in the horizontal cut (rows indexed by $(a, c) \in \{0, 1\}^2$, columns indexed by $(b, d) \in \{0, 1\}^2$):
+\begin{itemize}
+  \item $I^{\mathrm{horiz}}_{(a, c), (b, d)} = \mathbf{1}[a = c \text{ and } b = d]$, so $N := I^{\mathrm{horiz}} = u u^T$ where $u = (1, 0, 0, 1)^T$. Over $\F_2$, $u^T u = 1 + 1 = 0$, so $N$ is rank-$1$ \textbf{nilpotent} ($N^2 = 0$).
+  \item $(M_1)^{\mathrm{horiz}}_{(a, c), (b, d)} = \mathbf{1}[a \neq b \text{ and } c \neq d] = \mathbf{1}[b = a \oplus 1 \text{ and } d = c \oplus 1]$, which is the invertible involution $X \otimes X$ where $X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$.
+\end{itemize}
+Since $(X \otimes X) u = u$, we have $I^{\mathrm{horiz}} (X \otimes X) = N$ and $(M_1)^{\mathrm{horiz}} (X \otimes X) = I_4$. Right-multiplying $O_j^{\mathrm{horiz}}$ by the invertible matrix $(X \otimes X)^{\otimes \lambda}$ preserves $\F_2$-rank and swaps $M_1^{\mathrm{horiz}} \mapsto I_4$ and $I^{\mathrm{horiz}} \mapsto N$, producing $\bigoplus_{|J| = \lambda - j} (\bigotimes_{i \in J} N \otimes \bigotimes_{i \notin J} I_4)$. Because both $N$ and $M_1$ are rank-$1$ nilpotent $4 \times 4$ matrices over $\F_2$, they are similar ($N = P M_1 P^{-1}$ for $P \in \GL_4(\F_2)$), giving:
+\[O_j^{\mathrm{horiz}} (X \otimes X)^{\otimes \lambda} \;=\; P^{\otimes \lambda} \, O_{\lambda - j}^{\mathrm{vert}} \, (P^{-1})^{\otimes \lambda} \;\implies\; \HorizRank_{\F_2}(O_j) \;=\; \VertRank_{\F_2}(O_{\lambda - j}). \qedhere\]
+\end{proof}
+
+\begin{theorem}[Exact Wilson--Lucas Rank Formula]\label{thm:wilson}
+For every $\lambda \ge 1$ and $0 \le j \le \lambda$:
+\begin{equation}\label{eq:wl1}
+\VertRank_{\F_2}(O_j) \;=\; \sum_{t=0}^{\lambda - j} \binom{\lambda}{t} 2^t \sum_{s=j}^{\lambda - t} \rank_{\F_2}\!\big(W_{s - j,\, s}(\lambda - t)\big),
+\end{equation}
+where for $r + s \le m$ (otherwise replacing $(r, s)$ by $(m - s, m - r)$ via complementation),
+\begin{equation}\label{eq:wl2}
+\rank_{\F_2}\!\big(W_{r, s}(m)\big) \;=\; \sum_{\substack{0 \le i \le r \\ \binom{s - i}{r - i} \equiv 1 \pmod 2}} \left(\binom{m}{i} - \binom{m}{i - 1}\right)
+\end{equation}
+(with $\binom{m}{-1} := 0$, and $\binom{s - i}{r - i} \equiv 1 \pmod 2$ iff $((s - i) \mathbin{\&} (r - i)) = r - i$ in binary by Lucas's theorem).
+\end{theorem}
+
+\begin{proof}
+Change basis on each wire space $\F_2^4$ to the Jordan basis $e_0 = |00\rangle$, $e_1 = |11\rangle$, $e_2 = |01\rangle + |10\rangle$, $e_3 = |01\rangle$. In this basis, $I$ fixes every $e_\alpha$, whereas $M_1(e_3) = e_2$ and $M_1(e_0) = M_1(e_1) = M_1(e_2) = 0$.
+
+For each basis tensor $e_{\alpha_1} \otimes \dots \otimes e_{\alpha_\lambda}$, let $T := \{i \in [\lambda] : \alpha_i \in \{0, 1\}\}$ ($t := |T|$). Since $M_1$ annihilates $e_0$ and $e_1$, $O_j$ acts trivially on coordinates in $T$ and forces all $j$ copies of $M_1$ into $T^c$ (requiring $t \le \lambda - j$). Distinct pairs $(T, (\alpha_i)_{i \in T})$ span pairwise disjoint row and column supports, decomposing $O_j$ into $\sum_{t=0}^{\lambda - j} \binom{\lambda}{t} 2^t$ direct summands of size $2^m \times 2^m$ ($m := \lambda - t$).
+
+Inside each block on $T^c$ (coordinates in $\{e_2, e_3\}$), identify a basis vector with the subset $B \subseteq T^c$ of coordinates equal to $e_3$ ($s := |B|$). Applying $O_j$ maps $B$ ($s \ge j$) to the sum over all $j$-subsets $J \subseteq B$ of $B \setminus J$, i.e., to the sum of all $(s - j)$-subsets $A \subseteq B$. Thus each $2^m \times 2^m$ block decomposes as the exact direct sum $\bigoplus_{s = j}^{m} W_{s - j,\, s}(m)$ over $\F_2$. Applying Wilson's (1990) diagonal form theorem (which gives diagonal invariant factors $\binom{s - i}{r - i}$ with multiplicity $\binom{m}{i} - \binom{m}{i - 1}$) yields~\eqref{eq:wl1}--\eqref{eq:wl2}.
+\end{proof}
+
+\section{Exact Asymptotic Exponent $c_{\F_2} = H(1/4)$ \& $\GL_2(\F_2)$ Classification}
+
+\begin{theorem}[Exact Asymptotic Crossing Contraction Constant]\label{thm:asymp}
+Let $H(p) := -p\log_2 p - (1 - p)\log_2(1 - p)$. Then:
+\[c_{\F_2} \;=\; \lim_{\lambda \to \infty} \max_{0 \le j \le \lambda} \frac{\log_2 \min\!\big(\VertRank_{\F_2}(O_j),\, \HorizRank_{\F_2}(O_j)\big)}{2\lambda} \;=\; 2 - \frac{3}{4}\log_2(3) \;=\; H\!\left(\frac{1}{4}\right) \;\approx\; 0.8112781.\]
+\end{theorem}
+
+\begin{proof}
+\begin{enumerate}
+  \item \textbf{Why Lucas Cancellations Preserve the Exponential Rate:} For any $0 \le r \le s \le m$ with $r + s \le m$, the top summand $i = r$ in~\eqref{eq:wl2} has $\binom{s - r}{0} = 1 \equiv 1 \pmod 2$, so it always survives:
+  \[\frac{m - 2r + 1}{m - r + 1}\binom{m}{r} \;=\; \binom{m}{r} - \binom{m}{r - 1} \;\le\; \rank_{\F_2}\!\big(W_{r, s}(m)\big) \;\le\; \min\!\left(\binom{m}{r},\, \binom{m}{s}\right).\]
+  Since the prefactor is $\Omega(1/m)$ (polynomial in $\lambda$), $\frac{1}{2\lambda}\log_2 \VertRank_{\F_2}(O_j)$ has the exact same limit as the Jordan envelope replacing $\rank_{\F_2}(W_{s - j, s}(m))$ with $\min(\binom{m}{s}, \binom{m}{s - j})$.
+  \item \textbf{Uniqueness of the Midpoint Peak ($\beta = 1/2$):} Set $\beta := j / \lambda \in [0, 1]$. By Theorem~\ref{thm:duality}, $\min(\VertRank(O_j), \HorizRank(O_j))$ is symmetric around $\beta = 1/2$, so restrict to $\beta \in [1/2, 1]$ where the minimum equals $\VertRank(O_j)$. For $t = \tau\lambda$ ($\tau \in [0, 1 - \beta]$) and $m = (1 - \tau)\lambda$, $\min(\binom{m}{s}, \binom{m}{s - j})$ peaks symmetrically around $m / 2$ at:
+  \[u \;:=\; \frac{s - j}{\lambda} \;=\; \frac{1 - \tau - \beta}{2}, \qquad v \;:=\; \frac{m - (s - j)}{\lambda} \;=\; \frac{s}{\lambda} \;=\; \frac{1 - \tau + \beta}{2},\]
+  with $u + v = 1 - \tau$ and $4 u v = (1 - \tau)^2 - \beta^2$. By Stirling's formula, the exponent per $\lambda$ is:
+  \[F(\tau, \beta) \;=\; H(\tau) + \tau + (1 - \tau) H\!\left(\frac{u}{1 - \tau}\right) \;=\; \tau - \tau\log_2 \tau - u\log_2 u - v\log_2 v.\]
+  For every fixed $\tau$ and every $\beta \in (0, 1 - \tau)$, we have $0 < u < v$ and:
+  \[\frac{\partial F}{\partial \beta} \;=\; \frac{1}{2\ln 2}\ln\!\left(\frac{u}{v}\right) \;=\; \frac{1}{2\ln 2}\ln\!\left(\frac{1 - \tau - \beta}{1 - \tau + \beta}\right) \;<\; 0.\]
+  Since the feasible interval $\tau \in [0, 1 - \beta]$ also shrinks as $\beta$ grows, $\max_{\tau \in [0, 1 - \beta]} F(\tau, \beta)$ is strictly decreasing on $[1/2, 1]$, attaining its unique maximum at $\beta = 1/2$ ($j = \lambda/2$).
+  \item \textbf{Exact Saddle Point at $\beta = 1/2$:} At $\beta = 1/2$, $u = \frac{1}{4} - \frac{\tau}{2}$ and $v = \frac{3}{4} - \frac{\tau}{2}$. Differentiating with respect to $\tau$ ($u' = v' = -1/2$) gives:
+  \[\frac{\partial F}{\partial \tau} \;=\; \frac{1}{\ln 2}\left(\ln 2 - \ln \tau + \frac{1}{2}\ln(uv)\right) = 0 \;\iff\; 4uv = \tau^2 \;\iff\; (1 - \tau)^2 - \frac{1}{4} = \tau^2 \;\iff\; \tau^* = \frac{3}{8}.\]
+  Evaluating at $\tau^* = 3/8$ ($u^* = 1/16$, $v^* = 9/16$) gives $F(3/8, 1/2) = 4 - \frac{3}{2}\log_2(3)$. Dividing by $2$ (for $4^\lambda = 2^{2\lambda}$) gives $c_{\F_2} = 2 - \frac{3}{4}\log_2(3) = H(1/4) \approx 0.8112781$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{proposition}[Complete Classification of Rank-$(1, 1)$ Single-Wire Splits Over $\F_2$]\label{prop:gl2}
+A decomposition $\SWAP = M_0 \oplus M_1$ over $\F_2^{4 \times 4}$ satisfies $\HorizRank_{\F_2}(M_0) = 1$ and $\VertRank_{\F_2}(M_1) = 1$ \textbf{if and only if} $M_0 = A \otimes A^{-1}$ in the vertical cut for some $A \in \GL_2(\F_2)$. Hence there are exactly $|\GL_2(\F_2)| = 6$ such splits, all locally conjugate with identical exponent $H(1/4)$.
+\end{proposition}
+
+\begin{proof}
+Any matrix $M_0$ of horizontal rank $1$ has vertical-cut form $M_0 = A \otimes B$ for non-zero $A, B \in \F_2^{2 \times 2}$. Since $\rank(\SWAP) = 4$ and $\rank(\SWAP \oplus (A \otimes B)) = 1$, subadditivity of rank forces $\rank(A)\rank(B) \in \{3, 4\}$, which forces $A, B \in \GL_2(\F_2)$. Multiplying $\SWAP \oplus (A \otimes B)$ on the left by $I \otimes B^{-1}$ and on the right by $A^{-1} \otimes I$ yields $\SWAP((AB)^{-1} \otimes I) \oplus I_4$, whose rank equals $\rank(\SWAP \oplus (AB \otimes I))$, which is $1$ iff $AB = I$, i.e., $B = A^{-1}$. Since $\SWAP \oplus (A \otimes A^{-1}) = (I \otimes A^{-1})(\SWAP \oplus I)(A \otimes I)$, all $6$ splits share identical vertical and horizontal ranks for every $\lambda$.
+\end{proof}
+
+\section{Machine Verification, Live Cut\&Count TSP, and Provenance}
+
+All theorems above are verified bit-for-bit by the companion Java programs
+\nolinkurl{ChimeraPhase5AllThreeStrikes.java} and
+\nolinkurl{ChimeraPhase6LiveTspAndLiftHunt.java}, available at
+\url{https://github.com/CH-Abhinav/Chimera} (Table~\ref{tab:ranks}):
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$\lambda$ & Crossing Dim $4^\lambda$ & Anthropic $\R$ Midpoint & Jordan UB & \textbf{Exact $\F_2$ (Wilson--Lucas)} & Lucas Savings \\
+\midrule
+$1$ & $4$ & $1$ & $1$ & \textbf{1} & $0$ \\
+$2$ & $16$ & $7$ & $6$ & \textbf{6} & $0$ \\
+$3$ & $64$ & $10$ & $8$ & \textbf{8} & $0$ \\
+$4$ & $256$ & $67$ & $46$ & \textbf{46} & $0$ \\
+$5$ & $1{,}024$ & $106$ & $67$ & \textbf{66} & $1$ \\
+$6$ & $4{,}096$ & $694$ & $378$ & \textbf{364} & $14$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact midpoint crossing cut ranks for $\lambda = 1, \dots, 6$. For odd $\lambda = 1, 3, 5$, the midpoint refers to $j = \lfloor \lambda / 2 \rfloor$, which attains the same $\min(\VertRank, \HorizRank)$ as $j = \lceil \lambda / 2 \rceil$ by duality.}\label{tab:ranks}
+\end{table}
+
+\begin{verbatim}
+javac -d build src/finding2_char2_crossing/ChimeraPhase5AllThreeStrikes.java
+java -cp build ChimeraPhase5AllThreeStrikes
+\end{verbatim}
+
+\begin{itemize}
+  \item \textbf{Bit-Exact Verification:} In \texttt{ChimeraPhase5AllThreeStrikes.java}, packed $\F_2$ Gaussian elimination up to $\lambda = 6$ ($4{,}096 \times 4{,}096$) confirmed Theorems~\ref{thm:duality} and~\ref{thm:wilson} with \texttt{0} mismatches; a blocking-clause DPLL SAT audit confirmed all $6$ splits of Proposition~\ref{prop:gl2}; and exact Wilson--Lucas evaluation up to $\lambda = 256$ confirmed convergence to $H(1/4) \approx 0.8112781$.
+  \item \textbf{Live Non-Planar $\F_{2^{16}}$ Cut\&Count TSP:} In \texttt{ChimeraPhase6LiveTspAndLiftHunt.java}, factoring $O_j = U_j V_j^T$ for $\lambda = 4$ (bond ranks \texttt{\{1, 10, 46, 10, 1\}} vs.\ \texttt{67} over $\R$ and \texttt{256} raw; \texttt{0 / 65,536} errors) inside a live 4-quadrant $\F_{2^{16}}$ Cut\&Count solver matched exact Hamiltonian cycle polynomials on the Petersen graph (\texttt{0x1D6F \^{} 0x4AA0 \^{} 0xBDDF \^{} 0xEA10 \^{} 0x0000 == 0x0000}) and solved weighted non-planar sparse TSP via $N = 51$ $\F_{2^{16}}$ DFT to exact Held--Karp optimality (\texttt{OPT = 18}).
+\end{itemize}
+
+\noindent\textbf{Provenance / AI Disclosure.} Exploratory experiments, verification scripts, and manuscript drafting were developed in collaboration with large language models (Gemini). All rank formulas, asymptotic proofs, and bit-exact $\F_2$ verification runs were audited line by line and are independently reproducible from the companion Java files.
+
+\section{References}
+
+\begin{enumerate}
+  \item Anthropic, \emph{A $2^{o(n)}$ Time Algorithm for 3-SAT}, Lean~4--formalized manuscript and formal-math repository, October 26--27, 2026 (concurrent with OpenAI, \emph{The Exponential Time Hypothesis Is False}, October 26, 2026; currently under academic peer review).
+  \item M.~Cygan, J.~Nederlof, M.~Pilipczuk, M.~Pilipczuk, J.~M.~M.~van Rooij, and J.~O.~Wojtaszczyk, \emph{Solving connectivity problems parameterized by treewidth in single exponential time}, Proc.\ 52nd IEEE FOCS (2011), 150--159.
+  \item L.~G.~Valiant and V.~V.~Vazirani, \emph{NP is as easy as detecting unique solutions}, Theoretical Computer Science \textbf{47}(1) (1986), 85--93.
+  \item R.~M.~Wilson, \emph{A diagonal form for the incidence matrices of $t$-subsets vs.\ $k$-subsets}, European Journal of Combinatorics \textbf{11}(6) (1990), 609--615.
+\end{enumerate}
+
+\end{document}
